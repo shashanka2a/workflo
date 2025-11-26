@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflo — Your Digital Workforce for the Built World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber: #F59E0B;
+            --amber-dark: #D97706;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --slate-900: #0F172A;
+            --slate-800: #1E293B;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94A3B8;
+            --slate-300: #CBD5E1;
+            --white: #FFFFFF;
+            --grid-color: rgba(245, 158, 11, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--slate-900);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Blueprint Grid Background */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, var(--amber-glow) 0%, transparent 60%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--slate-900), transparent);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--amber);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--amber);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--slate-900);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--slate-300);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--amber);
+        }
+
+        .nav-cta {
+            background: var(--amber);
+            color: var(--slate-900);
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--amber-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--slate-800);
+            border: 1px solid var(--slate-700);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--slate-300);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--amber);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .highlight {
+            color: var(--amber);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            right: 0;
+            height: 0.15em;
+            background: var(--amber);
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: var(--slate-400);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            line-height: 1.7;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--slate-900);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--amber-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid var(--slate-600);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Agent Cards */
+        .hero-visual {
+            position: absolute;
+            right: 4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 600px;
+        }
+
+        .agent-card {
+            position: absolute;
+            background: linear-gradient(145deg, var(--slate-800), var(--slate-900));
+            border: 1px solid var(--slate-700);
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 280px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .agent-card:hover {
+            transform: scale(1.05);
+            border-color: var(--amber);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5), 0 0 30px var(--amber-glow);
+        }
+
+        .agent-card.card-1 {
+            top: 0;
+            right: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .agent-card.card-2 {
+            top: 180px;
+            right: 180px;
+            animation: float 6s ease-in-out infinite 1s;
+        }
+
+        .agent-card.card-3 {
+            bottom: 50px;
+            right: 40px;
+            animation: float 6s ease-in-out infinite 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .agent-card .agent-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--amber-glow);
+            border: 2px solid var(--amber);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .agent-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .agent-card p {
+            font-size: 0.85rem;
+            color: var(--slate-400);
+            line-height: 1.5;
+        }
+
+        .agent-card .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--amber);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Problem Section */
+        .problems {
+            position: relative;
+            z-index: 1;
+            padding: 8rem 4rem;
+        }
+
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--amber);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 4rem;
+            max-width: 800px;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: linear-gradient(145deg, var(--slate-800), rgba(30, 41, 59, 0.5));
+            border: 1px solid var(--slate-700);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--amber), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--slate-600);
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            color: var(--slate-400);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Solutions/Agents Section */
+        .agents {
+            position: relative;
+            z-index: 1;
+            padding: 8rem 4rem;
+            background: linear-gradient(to bottom, transparent, var(--slate-800), transparent);
+        }
+
+        .agents-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .solution-card {
+            background: var(--slate-900);
+            border: 1px solid var(--slate-700);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .solution-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, var(--amber-glow), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--amber);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .solution-card:hover::after {
+            opacity: 1;
+        }
+
+        .solution-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .solution-vertical {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--amber);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-vertical::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--amber);
+        }
+
+        .solution-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .solution-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .solution-tagline {
+            font-style: italic;
+            color: var(--amber);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .solution-card p {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .solution-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--slate-300);
+            margin-bottom: 0.75rem;
+        }
+
+        .solution-features li::before {
+            content: '→';
+            color: var(--amber);
+            font-weight: bold;
+        }
+
+        .hire-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--slate-800);
+            border: 2px solid var(--slate-600);
+            color: var(--white);
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hire-btn:hover {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: var(--slate-900);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            position: relative;
+            z-index: 1;
+            padding: 8rem 4rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--amber), transparent);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--slate-800);
+            border: 2px solid var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--amber);
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing {
+            position: relative;
+            z-index: 1;
+            padding: 8rem 4rem;
+            background: linear-gradient(to bottom, transparent, var(--slate-800), var(--slate-900));
+        }
+
+        .pricing-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--slate-900);
+            border: 1px solid var(--slate-700);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--amber);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amber);
+            color: var(--slate-900);
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .pricing-tier {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--slate-300);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--slate-400);
+        }
+
+        .pricing-desc {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--slate-700);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--slate-300);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-features li svg {
+            width: 20px;
+            height: 20px;
+            color: var(--amber);
+            flex-shrink: 0;
+        }
+
+        .pricing-btn {
+            display: block;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .pricing-btn.primary {
+            background: var(--amber);
+            color: var(--slate-900);
+        }
+
+        .pricing-btn.primary:hover {
+            background: var(--amber-dark);
+        }
+
+        .pricing-btn.secondary {
+            background: var(--slate-800);
+            color: var(--white);
+            border: 1px solid var(--slate-600);
+        }
+
+        .pricing-btn.secondary:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* CTA Section */
+        .cta {
+            position: relative;
+            z-index: 1;
+            padding: 8rem 4rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--slate-800), var(--slate-900));
+            border: 1px solid var(--slate-700);
+            border-radius: 32px;
+            padding: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--amber-glow) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: var(--slate-400);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            padding: 4rem;
+            border-top: 1px solid var(--slate-800);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--slate-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--amber);
+        }
+
+        .footer-copy {
+            color: var(--slate-600);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero, .problems, .agents, .how-it-works, .pricing, .cta {
+                padding: 4rem 2rem;
+            }
+
+            .problems-grid, .agents-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step::after {
+                display: none;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-container {
+                padding: 3rem 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8L18.5 8 12 11.2 5.5 8 12 4.8zM4 9.5l7 3.5v7.5l-7-3.5V9.5zm9 11v-7.5l7-3.5v7.5l-7 3.5z"/></svg>
+            </div>
+            WORKFLO
+        </a>
+        <ul class="nav-links">
+            <li><a href="#solutions">Agents</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <a href="#" class="nav-cta">Start Hiring →</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Now hiring AI employees for the Built World
+            </div>
+            <h1>Your <span class="highlight">Digital Workforce</span> is Ready to Clock In</h1>
+            <p class="hero-subtitle">Pre-built AI agents for Real Estate, Construction, and Hospitality. No code. No config. Just outcomes.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn-primary">
+                    Browse Agents
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#" class="btn-secondary">Watch Demo</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="agent-card card-1">
+                <div class="agent-icon">🏗️</div>
+                <h4>The Digital Foreman</h4>
+                <p>Auto-chasing subcontractors for missing W9s and insurance docs.</p>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Active • 847 docs verified
+                </div>
+            </div>
+            <div class="agent-card card-2">
+                <div class="agent-icon">🏠</div>
+                <h4>Speed-to-Lead Agent</h4>
+                <p>Responding to Zillow leads in under 30 seconds, 24/7.</p>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Active • 2.3k leads handled
+                </div>
+            </div>
+            <div class="agent-card card-3">
+                <div class="agent-icon">🏨</div>
+                <h4>The Concierge</h4>
+                <p>Answering guest FAQs and upselling room upgrades via WhatsApp.</p>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Active • $12k upsold
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problems" id="problems">
+        <span class="section-label">The Problem</span>
+        <h2 class="section-title">Your industry runs on manual processes that don't scale.</h2>
+        
+        <div class="problems-grid">
+            <div class="problem-card">
+                <div class="problem-icon">🧩</div>
+                <h3>The "Horizontal" Trap</h3>
+                <p>Generic automation tools (Zapier, Make) force you to become a developer. You don't need "workflow nodes" — you need problems solved.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🚫</div>
+                <h3>The Non-Technical Gap</h3>
+                <p>A General Contractor doesn't want to learn webhooks. A Hotel Manager doesn't care about API keys. They want results, not software lessons.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🔗</div>
+                <h3>Fragmented Tool Hell</h3>
+                <p>You're stitching together 5+ expensive SaaS tools that don't talk to each other. CRM here, safety there, invoicing somewhere else. It's chaos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="agents" id="solutions">
+        <div class="agents-intro">
+            <span class="section-label">The Solution</span>
+            <h2 class="section-title">Hire AI agents built for your industry.</h2>
+            <p style="color: var(--slate-400); font-size: 1.1rem;">No-code becomes no-config. You don't see workflow canvases — you fill out a simple form and watch your new hire get to work.</p>
+        </div>
+
+        <div class="agents-grid">
+            <div class="solution-card">
+                <span class="solution-vertical">Real Estate</span>
+                <div class="solution-icon">🏠</div>
+                <h3>The Speed-to-Lead Agent</h3>
+                <p class="solution-tagline">"I reply while you sleep."</p>
+                <p>Instantly text new Zillow leads within 30 seconds using human-like language. Qualifies buyers and books Calendly slots automatically.</p>
+                <ul class="solution-features">
+                    <li>SMS & WhatsApp integration</li>
+                    <li>Natural, non-robotic conversations</li>
+                    <li>Auto-qualification scoring</li>
+                    <li>Calendar booking included</li>
+                </ul>
+                <a href="#" class="hire-btn">Hire This Agent →</a>
+            </div>
+
+            <div class="solution-card">
+                <span class="solution-vertical">Construction</span>
+                <div class="solution-icon">🏗️</div>
+                <h3>The Digital Foreman</h3>
+                <p class="solution-tagline">"Zero liability, zero admin time."</p>
+                <p>Automatically chases subcontractors for missing compliance docs. Uses Vision AI to read PDFs, verify dates, and file in Google Drive.</p>
+                <ul class="solution-features">
+                    <li>W9, COI, & license tracking</li>
+                    <li>SMS/Email follow-up sequences</li>
+                    <li>AI document verification</li>
+                    <li>Auto-filing to cloud storage</li>
+                </ul>
+                <a href="#" class="hire-btn">Hire This Agent →</a>
+            </div>
+
+            <div class="solution-card">
+                <span class="solution-vertical">Hospitality</span>
+                <div class="solution-icon">🏨</div>
+                <h3>The Concierge Agent</h3>
+                <p class="solution-tagline">"5-star service on a 1-star budget."</p>
+                <p>Send pre-arrival WhatsApp messages offering upgrades. Answer FAQs instantly. Mitigate bad reviews before they're posted.</p>
+                <ul class="solution-features">
+                    <li>Pre-arrival upsell campaigns</li>
+                    <li>Instant FAQ responses</li>
+                    <li>Review sentiment monitoring</li>
+                    <li>Multi-language support</li>
+                </ul>
+                <a href="#" class="hire-btn">Hire This Agent →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Hire in 4 steps. No code required.</h2>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h4>Browse</h4>
+                <p>Explore our marketplace of pre-built agents designed for your industry.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h4>Configure</h4>
+                <p>Fill out a simple form — your business name, preferences, API keys. That's it.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h4>Hire</h4>
+                <p>Click "Hire" and your agent is deployed instantly. No waiting, no onboarding.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h4>Monitor</h4>
+                <p>Track performance in real-time. See leads handled, docs verified, revenue generated.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="pricing-intro">
+            <span class="section-label">Simple Pricing</span>
+            <h2 class="section-title">Hire your first agent today.</h2>
+            <p style="color: var(--slate-400);">Start free. Scale when you're ready.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">Starter</div>
+                <div class="pricing-price">Free</div>
+                <p class="pricing-desc">Try any agent with limited runs. Perfect for testing.</p>
+                <ul class="pricing-features">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Access to all agents
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        50 runs per month
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Basic analytics
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Email support
+                    </li>
+                </ul>
+                <a href="#" class="pricing-btn secondary">Get Started</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-tier">Pro</div>
+                <div class="pricing-price">$99<span>/mo</span></div>
+                <p class="pricing-desc">Unlimited runs with full features. Most popular choice.</p>
+                <ul class="pricing-features">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Unlimited runs
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Custom branding
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Advanced integrations
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Priority support
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Yardi & Procore access
+                    </li>
+                </ul>
+                <a href="#" class="pricing-btn primary">Start Free Trial</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-tier">Enterprise</div>
+                <div class="pricing-price">$199<span>/mo</span></div>
+                <p class="pricing-desc">White-glove setup and dedicated support for large teams.</p>
+                <ul class="pricing-features">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Everything in Pro
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        White-glove setup
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Custom agent development
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Dedicated account manager
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        SLA guarantee
+                    </li>
+                </ul>
+                <a href="#" class="pricing-btn secondary">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to hire your first digital employee?</h2>
+            <p>Join hundreds of operators in the Built World who are saving 20+ hours per week.</p>
+            <a href="#" class="btn-primary">
+                Browse the Marketplace
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8L18.5 8 12 11.2 5.5 8 12 4.8zM4 9.5l7 3.5v7.5l-7-3.5V9.5zm9 11v-7.5l7-3.5v7.5l-7 3.5z"/></svg>
+                </div>
+                WORKFLO
+            </a>
+            <ul class="footer-links">
+                <li><a href="#">Agents</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <span class="footer-copy">© 2025 Workflo. All rights reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>
