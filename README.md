@@ -92,3 +92,4 @@ Fonts are configured in `app/layout.tsx` using Next.js font optimization.
 
 © 2025 Workflo. All rights reserved.
 
+
